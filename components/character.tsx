@@ -9,13 +9,14 @@ const DEFAULTS: Record<string, string> = { bottom: 'bottom_sweats', top: 'top_ta
 // Drawing order: later layers go on top of earlier ones
 const LAYERS = ['bottom', 'top'];
 
-export default function Character({ equipped = {}, height = 240 }: { equipped?: Record<string, string>; height?: number }) {
+// body: 'body' (girl) or 'body_boy'
+export default function Character({ equipped = {}, height = 240, body = 'body' }: { equipped?: Record<string, string>; height?: number; body?: string }) {
   const size = { width: height * RATIO, height };
 
   return (
     <View style={size}>
       {/* The body always goes first, at the bottom of the stack */}
-      <Image source={clothesImages.body} style={[size, { position: 'absolute' }]} resizeMode="contain" />
+      <Image source={clothesImages[body] ?? clothesImages.body} style={[size, { position: 'absolute' }]} resizeMode="contain" />
 
       {/* Then each clothing slot, in LAYERS order */}
       {LAYERS.map((slot) => {

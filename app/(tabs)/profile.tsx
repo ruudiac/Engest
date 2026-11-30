@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router, useFocusEffect } from 'expo-router';
 import Ionicons from '@expo/vector-icons/Ionicons';
@@ -8,6 +8,8 @@ import Bobbing from '../../components/bobbing';
 import PixelProgress from '../../components/pixelProgress';
 import { niceAlert } from '../../components/niceAlert';
 import Character from '../../components/character';
+import IdCard from '../../components/idCard';
+
 
 
 export default function Profile() {
@@ -16,6 +18,10 @@ export default function Profile() {
   const [xp, setXp] = useState(0);
   const [lessonsDone, setLessonsDone] = useState(0);
   const [equipped, setEquipped] = useState<Record<string, string>>({});
+  const [cardOpen, setCardOpen] = useState(false);
+  const [since, setSince] = useState('');
+  const [body, setBody] = useState('body');
+
 
   const loadRoom = async () => {
     const { data: { user } } = await supabase.auth.getUser();
@@ -37,14 +43,16 @@ export default function Profile() {
         const { data: { user } } = await supabase.auth.getUser();
         if (!user) return;
         setEmail(user.email ?? '');
+        setSince(new Date(user.created_at).toLocaleDateString('et-EE'));
 
         const { data: profile } = await supabase
           .from('profiles')
-          .select('username, xp')
+          .select('username, xp, body')
           .eq('id', user.id)
           .single();
         setUsername(profile?.username ?? '');
         setXp(profile?.xp ?? 0);
+        setBody(profile?.body ?? 'body');
 
         const { count } = await supabase
           .from('progress')
@@ -86,9 +94,10 @@ return (
     </Text>
 
     
-    <View className="items-center mt-6 mb-4">
-        <Character equipped={equipped} height={240} />
-      <View className="w-24 h-3 rounded-full bg-[#543666] opacity-20 -mt-1" />
+      <View className="items-center mt-6 mb-4">
+<Pressable onPress={() => setCardOpen(true)}>
+<Character equipped={equipped} body={body} height={240} />
+</Pressable>
     </View>
    <View className="items-center">
      <Text className="font-pixel text-3xl text-[#543666]">{username}</Text>
@@ -109,6 +118,11 @@ return (
         <Text className="text-lg font-semibold font-inter text-[#8A2350]">Log out</Text>
 
       </Pressable>
+      <Modal visible={cardOpen} transparent animationType="fade" onRequestClose={() => setCardOpen(false)}>
+  <Pressable onPress={() => setCardOpen(false)} className="flex-1 bg-black/60 justify-center px-4">
+    <IdCard name={username} level={level} xp={xp} lessons={lessonsDone} since="2026" equipped={equipped} body={body} />
+  </Pressable>
+</Modal>
   </SafeAreaView>
 );
 
