@@ -56,7 +56,7 @@ export default function Complete() {
           <View className="w-11 h-11 rounded-full bg-[#E2BFF6] items-center justify-center">
             <Ionicons name="flash" size={22} color="#7F39A6" />
           </View>
-          <Text className="text-4xl font-pixel text-[#543666]">+{xp}</Text>
+          <Text className="text-4xl font-inter text-[#543666]">+{xp}</Text>
           <Text className="text-sm font-medium font-inter text-[#875BA1]">XP earned</Text>
         </View>
   
@@ -64,7 +64,7 @@ export default function Complete() {
           <View className="w-11 h-11 rounded-full bg-[#E2BFF6] items-center justify-center">
             <Ionicons name="ribbon" size={22} color="#7F39A6" />
           </View>
-          <Text className="text-4xl font-pixel text-[#543666]">{score}%</Text>
+          <Text className="text-4xl font-inter text-[#543666]">{score}%</Text>
           <Text className="text-sm font-medium font-inter text-[#875BA1]">Score</Text>
         </View>
 
@@ -72,7 +72,7 @@ export default function Complete() {
           <View className="w-11 h-11 rounded-full bg-[#E2BFF6] items-center justify-center">
             <Image source={require('../assets/images/moneystack.png')} style={{ width: 26, height: 26 }} resizeMode="contain" />
           </View>
-          <Text className="text-4xl font-pixel text-[#543666]">
+          <Text className="text-4xl font-inter text-[#543666]">
             {KroonidEarned === null ? '…' : `+${KroonidEarned}`}
           </Text>
           <Text className="text-sm font-medium font-inter text-[#875BA1]">Kroonid</Text>

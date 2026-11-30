@@ -82,7 +82,7 @@ const logOut = () => {
 const Stat = ({icon, value, label}: any) =>(
   <View className="flex-1 bg-[#FBF5FF] border-2 border-[#EBD5F7] rounded-3xl py-4 items-center gap-1">
       <Ionicons name={icon} size={20} color="#7F39A6" />
-      <Text className="text-3xl font-pixel text-[#543666]">{value}</Text>
+      <Text className="text-3xl font-inter text-[#543666]">{value}</Text>
       <Text className="text-xs font-medium font-inter text-[#875BA1]">{label}</Text>
     </View>
 );

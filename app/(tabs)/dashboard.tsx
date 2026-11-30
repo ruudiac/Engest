@@ -238,7 +238,7 @@ const isUnlocked = (index: number) => {
     <View>
     <Pressable onPress={level} className="flex-row items-center rounded-full bg-[#E2BFF6] border border-[#543666] px-2 py-2 gap-2" style={{ width: 100, ...inputStyle }}>
       <Image source={require('../../assets/images/moneystack.png')} style={{ width: 28, height: 28 }} resizeMode="contain"/>
-      <Text className="font-pixel text-black text-base">{coins}</Text>
+      <Text className="font-inter text-black text-base">{coins}</Text>
     </Pressable>
     <View className="absolute -top-2 -right-2">
       <HelpButton
@@ -353,8 +353,8 @@ const isUnlocked = (index: number) => {
             resizeMode="contain"
           />
         </View>
-        <Text className='font-pixel text-black text-base mt-3' numberOfLines={1}>{item.name}</Text>
-        <Text className='font-pixel text-[#A35C83] text-xs' numberOfLines={1}>{item.subtitle}</Text>
+        <Text className='font-inter text-black text-base mt-3' numberOfLines={1}>{item.name}</Text>
+        <Text className='font-inter text-[#A35C83] text-xs' numberOfLines={1}>{item.subtitle}</Text>
         <View className="mt-auto pt-3 w-full items-center">
   {unlocked ? (
     <PixelProgress total={item.lessons?.length ?? 0} done={completedCounts[item.id] ?? 0} />

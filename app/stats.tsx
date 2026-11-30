@@ -133,7 +133,7 @@ export default function Stats() {
             {/* Overall */}
             <View className="bg-[#543666] rounded-3xl p-5 mb-4">
               <Text className="font-inter text-sm text-[#CF8DF5]">Kokku · Overall (first tries)</Text>
-              <Text className="font-pixel text-5xl text-white mt-1">{pct(first)}%</Text>
+              <Text className="font-inter text-5xl text-white mt-1">{pct(first)}%</Text>
               <Text className="font-inter text-sm text-[#CF8DF5] mt-1">{first.length} answers</Text>
             </View>
 

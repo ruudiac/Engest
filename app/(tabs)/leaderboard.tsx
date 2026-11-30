@@ -56,7 +56,7 @@ export default function Leaderboard() {
           style={{ width: 36, height: 36, backgroundColor: medal ?? 'transparent' }}
           className="rounded-full items-center justify-center mr-3"
         >
-          <Text className={`font-pixel text-lg ${isMe && !medal ? 'text-white' : 'text-[#543666]'}`}>{rank}</Text>
+          <Text className={`font-inter text-lg ${isMe && !medal ? 'text-white' : 'text-[#543666]'}`}>{rank}</Text>
         </View>
 
         <View className="flex-1">
@@ -70,7 +70,7 @@ export default function Leaderboard() {
 
         <View className="flex-row items-center gap-1">
           <Ionicons name="flash" size={16} color={isMe ? '#F3DEFF' : '#7F39A6'} />
-          <Text className={`font-pixel text-lg ${isMe ? 'text-white' : 'text-[#543666]'}`}>{xp}</Text>
+          <Text className={`font-inter text-lg ${isMe ? 'text-white' : 'text-[#543666]'}`}>{xp}</Text>
         </View>
       </View>
     );

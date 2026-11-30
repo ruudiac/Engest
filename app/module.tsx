@@ -80,7 +80,7 @@ return (
 
   </View>
   <View className=' w-full items-center' >
-          <Text className="font-pixel text-black text-2xl mt-4 w-full text-center">{mod?.subtitle}</Text>
+          <Text className="font-inter text-black text-2xl mt-4 w-full text-center">{mod?.subtitle}</Text>
         <Text className="font-inter text-[#875BA1] text-base w-full text-center">{`${id}. Module · ${mod?.name ?? ''}`}</Text>
       </View>
         <Text className="font-inter text-base text-[#543666] text-center mt-3">
@@ -120,7 +120,7 @@ return (
          >
            {/* Lesson number */}
            <View className="w-12 h-12 rounded-2xl bg-[#F3DEFF] border border-[#543666] items-center justify-center">
-             <Text className="font-pixel text-xl text-[#543666]">{item.lesson_number}</Text>
+             <Text className="font-inter text-xl text-[#543666]">{item.lesson_number}</Text>
            </View>
 
            {/* Title */}

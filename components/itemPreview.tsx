@@ -59,7 +59,7 @@ export default function ItemPreview({ item, outfit, coins, onClose, onBuy, onEqu
           ) : (
             <View className="flex-row items-center gap-1 mb-4">
               <Image source={require('../assets/images/moneystack.png')} style={{ width: 20, height: 20 }} resizeMode="contain" />
-              <Text className="font-pixel text-lg text-[#543666]">{item.price}</Text>
+              <Text className="font-inter text-lg text-[#543666]">{item.price}</Text>
             </View>
           )}
 

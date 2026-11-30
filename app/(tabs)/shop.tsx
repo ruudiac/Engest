@@ -66,7 +66,7 @@ export default function Shop() {
         <Bi et="Pood" en="Shop" />
         <View className="flex-row items-center gap-2 bg-white rounded-full px-3 py-1 border border-[#EBD5F7]">
           <Image source={require('../../assets/images/moneystack.png')} style={{ width: 24, height: 24 }} resizeMode="contain" />
-          <Text className="font-pixel text-lg text-[#543666]">{coins}</Text>
+          <Text className="font-inter text-lg text-[#543666]">{coins}</Text>
         </View>
       </View>
 
@@ -109,7 +109,7 @@ export default function Shop() {
                 ) : (
                   <View className="flex-row items-center gap-1">
                     <Image source={require('../../assets/images/moneystack.png')} style={{ width: 20, height: 20 }} resizeMode="contain" />
-                    <Text className="font-pixel text-base text-[#543666]">{item.price}</Text>
+                    <Text className="font-inter text-base text-[#543666]">{item.price}</Text>
                   </View>
                 )}
               </View>
