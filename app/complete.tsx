@@ -19,39 +19,14 @@ export default function Complete() {
       const { data: { user }} = await supabase.auth.getUser()
 
       if (!user) return 
-        const { data: existing } = await supabase
-        .from('progress')
-        .select('best_score')
-        .eq('user_id', user.id)
-        .eq('module_id', Number(moduleId))
-        .eq('lesson_number', Number(lessonId))
-        .maybeSingle()
-
-        const { error: progressError } = await supabase.from('progress').upsert({
-          user_id: user.id,
-          module_id: Number(moduleId),
-          lesson_number: Number(lessonId),
-          best_score: Math.max(score, existing?.best_score ?? 0),
-          completed_at: new Date().toISOString(),
-        })
-        if (progressError) console.log('progress save failed', progressError.message)
-
-        const{ data: profile } = await supabase
-        .from('profiles')
-        .select('xp, coins')
-        .eq('id', user.id)
-        .single()
-
-        const KroonidEarned = (existing ? 2 : 10) + (score === 100 ? 5 : 0)
-        setKroonidEarned(KroonidEarned)
-
-        const { error: xpError } = await supabase  
-        .from('profiles')
-        .update({ 
-          xp: (profile?.xp ?? 0) + xp,
-          coins: (profile?.coins ?? 0) + KroonidEarned })
-        .eq ('id', user.id)
-        if (xpError) console.log('xp save failed', xpError.message)
+                const { data: earned, error } = await supabase.rpc('complete_lesson', {
+          p_module: Number(moduleId),
+          p_lesson: Number(lessonId),
+          p_total: Number(total),
+          p_mistakes: Number(mistakes),
+        });
+        if (error) console.log('complete_lesson failed', error.message);
+        setKroonidEarned(earned ?? 0);
       
     }
     save()

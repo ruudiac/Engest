@@ -16,29 +16,9 @@ export function currentHearts (hearts: number, updatedAt: string){
 }
 
 export async function loseHeart(): Promise<number> {
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user) return MAX_HEARTS
-
-  const { data: p } = await supabase
-    .from('profiles')
-    .select('hearts, hearts_updated_at, is_admin')
-    .eq('id', user.id)
-    .single()
-  if (!p || p.is_admin) return MAX_HEARTS
-
-  const { hearts, clockStart } = currentHearts(p.hearts, p.hearts_updated_at)
-  const newHearts = Math.max(0, hearts - 1)
-
-  await supabase
-    .from('profiles')
-    .update({
-      hearts: newHearts,
-   
-      hearts_updated_at: new Date(hearts >= MAX_HEARTS ? Date.now() : clockStart).toISOString(),
-    })
-    .eq('id', user.id)
-
-  return newHearts
+  const { data, error } = await supabase.rpc('lose_heart');
+  if (error) { console.log('lose_heart failed', error.message); return MAX_HEARTS; }
+  return data as number;
 }
 export async function getHearts(): Promise<number> {
   const { data: { user } } = await supabase.auth.getUser()
