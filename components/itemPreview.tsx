@@ -8,9 +8,10 @@ type Props = {
   onClose: () => void;
   onBuy: (item: any) => void;
   onEquip: (item: any) => void;
+  body: string;
 };
 
-export default function ItemPreview({ item, outfit, coins, onClose, onBuy, onEquip }: Props) {
+export default function ItemPreview({ item, outfit, coins, onClose, onBuy, onEquip, body }: Props) {
   if (!item) return null;
 
   // Try it on: current outfit, with this item swapped into its slot
@@ -62,9 +63,9 @@ export default function ItemPreview({ item, outfit, coins, onClose, onBuy, onEqu
             </View>
           )}
 
-          {/* Big character wearing it */}
+
           <View className="w-full items-center bg-[#F1D4FF] rounded-3xl py-6 mb-5">
-            <Character equipped={tryOn} height={260} />
+        <Character equipped={tryOn} body={body} height={260} />
           </View>
 
           {/* Main button */}

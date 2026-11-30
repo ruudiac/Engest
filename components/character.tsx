@@ -20,7 +20,9 @@ export default function Character({ equipped = {}, height = 240, body = 'body' }
 
       {/* Then each clothing slot, in LAYERS order */}
       {LAYERS.map((slot) => {
-        const src = clothesImages[equipped[slot] ?? DEFAULTS[slot]];
+        const key = equipped[slot] ?? DEFAULTS[slot];
+        // The boy has his own cut of each item, if one exists
+        const src = (body === 'body_boy' && clothesImages[key + '_boy']) || clothesImages[key];
         return src ? (
           <Image key={slot} source={src} style={[size, { position: 'absolute' }]} resizeMode="contain" />
         ) : null;

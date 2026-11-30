@@ -17,6 +17,7 @@ const TABS = [
 export default function Shop() {
   const [items, setItems] = useState<any[]>([]);
   const [coins, setCoins] = useState<number>(0);
+  const [body, setBody] = useState('body');
   const [tab, setTab] = useState('all');
 
   const refresh = () => {
@@ -24,6 +25,7 @@ export default function Shop() {
       if (!data) return;
       setItems(data.items);
       setCoins(data.coins);
+      setBody(data.body);
     });
   };
     const shown = tab === 'all' ? items : items.filter((i) => i.slot === tab);
@@ -96,7 +98,7 @@ export default function Shop() {
               <Pressable key={item.id} onPress={() => setPreview(item)} className="w-1/3 p-1">
               <View className="bg-white rounded-3xl border border-[#EBD5F7] items-center justify-between py-3" style={{ aspectRatio: 0.8 }}>
                 {/* The item, worn by a mini character */}
-                <Character equipped={{ [item.slot]: item.image_key }} height={72} />
+              <Character equipped={{ [item.slot]: item.image_key }} body={body} height={72} />
 
                 <Text className="font-inter text-xs text-[#875BA1]" numberOfLines={1}>{item.name}</Text>
 
@@ -119,6 +121,7 @@ export default function Shop() {
         item={preview}
         outfit={outfit}
         coins={coins}
+        body={body}
         onClose={() => setPreview(null)}
         onBuy={buy}
         onEquip={equip}

@@ -9,4 +9,11 @@ export const clothesImages: Record<string, any> = {
   top_tank_black:      require('../assets/images/clothes/top_tank_black.png'),
   bottom_sweats_lilac: require('../assets/images/clothes/bottom_sweats_lilac.png'),
   bottom_sweats_black: require('../assets/images/clothes/bottom_sweats_black.png'),
+  top_tank_boy:              require('../assets/images/clothes/top_tank_boy.png'),
+  top_tank_pink_boy:         require('../assets/images/clothes/top_tank_pink_boy.png'),
+  top_tank_lilac_boy:        require('../assets/images/clothes/top_tank_lilac_boy.png'),
+  top_tank_black_boy:        require('../assets/images/clothes/top_tank_black_boy.png'),
+  bottom_sweats_boy:         require('../assets/images/clothes/bottom_sweats_boy.png'),
+  bottom_sweats_lilac_boy:   require('../assets/images/clothes/bottom_sweats_lilac_boy.png'),
+  bottom_sweats_black_boy:   require('../assets/images/clothes/bottom_sweats_black_boy.png'),
 };

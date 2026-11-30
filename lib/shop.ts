@@ -13,7 +13,7 @@ export async function loadShop() {
     .eq("user_id", user.id);
   const { data: profile } = await supabase
     .from("profiles")
-    .select("coins")
+    .select("coins, body")
     .eq("id", user.id)
     .single();
 
@@ -34,7 +34,7 @@ export async function loadShop() {
   }
 
   console.log("SHOP", shopItems);
-  return { items: shopItems, coins: profile?.coins ?? 0 };
+return { items: shopItems, coins: profile?.coins ?? 0, body: profile?.body ?? 'body' };
 }
 
 export async function buyItem(id: number) {
