@@ -6,11 +6,16 @@
     "orientation": "portrait",
     "scheme": "engest",
     "userInterfaceStyle": "automatic",
+    "icon": "./assets/images/icon.png",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.ruudiac.Engest"
     },
     "android": {
+      "adaptiveIcon": {
+      "foregroundImage": "./assets/images/adaptive-icon.png",
+      "backgroundColor": "#EAD4F6"
+      },
       "predictiveBackGestureEnabled": false,
       "package": "com.ruudiac.Engest",
       "permissions": [
