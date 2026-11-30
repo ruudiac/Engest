@@ -37,6 +37,7 @@
       "expo-sqlite",
       "expo-status-bar",
       "expo-asset",
+      "expo-notifications",
       ["expo-camera", { "cameraPermission": "Engest uses the camera to put your face on your character." }],
       ["expo-image-picker", { "photosPermission": "Engest uses a photo to put your face on your character." }]
     ],

@@ -11,6 +11,7 @@ import StreetStrip from '../../components/street'
 import { currentHearts, MAX_HEARTS } from '@/lib/hearts';
 import HelpButton from '../../components/helpButton';
 import Tour from '../../components/tour';
+import { scheduleDailyReminder } from '../../lib/reminders';
 
 
 
@@ -126,6 +127,9 @@ export default function Dashboard() {
         if (data) setModules(data);
       })
   }, [])
+
+
+useEffect(() => { scheduleDailyReminder(12, 0); }, []);
 
 
   useFocusEffect(
