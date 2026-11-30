@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Svg, { Circle, Defs, Line, LinearGradient, Path, Stop, Text as SvgText } from 'react-native-svg';
 
-type Point = { label: string; value: number };
+type Point = { label: string; value: number; count?: number };
 
 const H = 170;                  // chart height
 const PAD_L = 30, PAD_R = 16;   // room for the 0/50/100 labels on the left
@@ -25,7 +25,8 @@ function smoothPath(pts: { x: number; y: number }[]) {
 }
 
 export default function ProgressChart({ data }: { data: Point[] }) {
-  const [width, setWidth] = useState(0); // measured once the chart is on screen
+  const [width, setWidth] = useState(0); 
+  const [sel, setSel] = useState<number | null>(null); // tapped day, null = latest
 
   const plotW = width - PAD_L - PAD_R;
   const plotH = H - PAD_T - PAD_B;
@@ -38,6 +39,15 @@ export default function ProgressChart({ data }: { data: Point[] }) {
   const pts = data.map((d, i) => ({ x: x(i), y: y(d.value) }));
   const line = smoothPath(pts);
   const last = pts[pts.length - 1];
+    const i = sel !== null && sel < data.length ? sel : data.length - 1; // the day being shown
+  const dot = pts[i];
+
+  // Tap anywhere on the chart: pick the nearest day
+  const onTap = (tapX: number) => {
+    let best = 0;
+    pts.forEach((p, k) => { if (Math.abs(p.x - tapX) < Math.abs(pts[best].x - tapX)) best = k; });
+    setSel(best);
+  };
   // The fade: the same curve, closed down to the bottom edge
   const area = line ? `${line} L ${last.x} ${bottom} L ${pts[0].x} ${bottom} Z` : '';
 
@@ -49,6 +59,7 @@ export default function ProgressChart({ data }: { data: Point[] }) {
   return (
     <View onLayout={(e) => setWidth(e.nativeEvent.layout.width)} style={{ height: H }}>
       {width > 0 && (
+           <Pressable onPress={(e) => onTap(e.nativeEvent.locationX)}> 
         <Svg width={width} height={H}>
           <Defs>
             <LinearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
@@ -69,21 +80,30 @@ export default function ProgressChart({ data }: { data: Point[] }) {
           {area ? <Path d={area} fill="url(#fade)" /> : null}
           {line ? <Path d={line} stroke="#7F39A6" strokeWidth={3} fill="none" /> : null}
 
-          {/* Latest day: a dot and its value */}
-          {last && <Circle cx={last.x} cy={last.y} r={5} fill="#7F39A6" />}
-          {last && (
-            <SvgText x={last.x} y={last.y - 10} fontSize="12" fontWeight="bold" fill="#7F39A6" textAnchor="end">
-              {data[data.length - 1].value}%
+          {/* Selected day: a guide line, a dot and its details */}
+          {dot && <Line x1={dot.x} x2={dot.x} y1={PAD_T} y2={bottom} stroke="#E2BFF6" strokeWidth={2} />}
+          {dot && <Circle cx={dot.x} cy={dot.y} r={6} fill="#7F39A6" stroke="white" strokeWidth={2} />}
+          {dot && (
+            <SvgText
+              x={dot.x}
+              y={dot.y - 12}
+              fontSize="12"
+              fontWeight="bold"
+              fill="#7F39A6"
+              textAnchor={dot.x > width - 80 ? 'end' : dot.x < 80 ? 'start' : 'middle'}
+            >
+              {`${data[i].label} · ${data[i].value}%${data[i].count ? ` · ${data[i].count} answers` : ''}`}
             </SvgText>
           )}
 
           {/* Dates along the bottom */}
           {data.map((d, i) =>
             showLabel(i) ? (
-              <SvgText key={`x${i}`} x={x(i)} y={H - 4} fontSize="10" fill="#875BA1" textAnchor="middle">{d.label}</SvgText>
+              <SvgText key={`x${i}`} x={x(i)} y={H - 4} fontSize="10" fill="#875BA1" textAnchor={i === 0 ? 'start' : i === data.length - 1 ? 'end' : 'middle'}>{d.label}</SvgText>
             ) : null,
           )}
         </Svg>
+       </Pressable>
       )}
     </View>
   );

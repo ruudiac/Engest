@@ -40,6 +40,7 @@ const mean = (a: number[]) => a.reduce((s, v) => s + v, 0) / a.length;
 
 export default function Stats() {
   const [rows, setRows] = useState<any[] | null>(null);
+    const [range, setRange] = useState<7 | 30>(30); 
 
   useEffect(() => {
     const load = async () => {
@@ -91,9 +92,11 @@ export default function Stats() {
     if (!byDay[k]) byDay[k] = [];
     byDay[k].push(r);
   }
-  const days = Object.keys(byDay).sort().map((k) => {
+  // Only the last 7 or 30 days, depending on the switch
+  const cutoff = dayKey(new Date(Date.now() - (range - 1) * 86400000).toISOString());
+  const days = Object.keys(byDay).sort().filter((k) => k >= cutoff).map((k) => {
     const [, m, d] = k.split('-').map(Number);
-    return { label: `${d} ${MONTHS[m - 1]}`, value: pct(byDay[k]) };
+    return { label: `${d} ${MONTHS[m - 1]}`, value: pct(byDay[k]), count: byDay[k].length };
   });
 
   const values = days.map((d) => d.value);
@@ -141,16 +144,28 @@ export default function Stats() {
             <View className="bg-white rounded-3xl border border-[#EBD5F7] p-4 mb-4">
               <View className="flex-row items-end gap-2 mb-1">
                 <Text className="font-inter text-xs font-bold tracking-widest text-[#875BA1]">ÕPPIMISE ARENG · LEARNING PROGRESS</Text>
+
               </View>
               <Text className="font-inter text-xs text-[#875BA1] mb-2">
                 Range: <Text className="font-bold">{Math.min(...values)}% – {Math.max(...values)}%</Text> · {days.length} {days.length === 1 ? 'day' : 'days'}
               </Text>
+                  <View className="flex-row mb-2 gap-1">
+                  {([7, 30] as const).map((r) => (
+                    <Pressable
+                      key={r}
+                      onPress={() => setRange(r)}
+                      className={`px-2 py-1 rounded-full border border-[#7F39A6] ${range === r ? 'bg-[#7F39A6]' : 'bg-white'}`}
+                    >
+                      <Text className={`font-inter text-xs font-bold ${range === r ? 'text-white' : 'text-[#7F39A6]'}`}>{r} päeva</Text>
+                    </Pressable>
+                  ))}
+                </View>
 
               {days.length >= 2 ? (
                 <ProgressChart data={days} />
               ) : (
                 <Text className="font-inter text-sm text-[#875BA1] py-6 text-center">
-                  Come back tomorrow: the chart needs at least 2 days of answers.
+                  Not enough days in this range yet. Try {range === 7 ? '30 päeva' : 'practising tomorrow'}.
                 </Text>
               )}
             </View>
