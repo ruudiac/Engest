@@ -8,9 +8,9 @@
     "userInterfaceStyle": "automatic",
     "icon": "./assets/images/icon.png",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.ruudiac.Engest"
-    },
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ruudiac.Engest",
+      "config": { "usesNonExemptEncryption": false }},
     "android": {
       "adaptiveIcon": {
       "foregroundImage": "./assets/images/adaptive-icon.png",
@@ -19,11 +19,9 @@
       "predictiveBackGestureEnabled": false,
       "package": "com.ruudiac.Engest",
       "permissions": [
-        "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
-        "android.permission.RECORD_AUDIO",
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
@@ -35,16 +33,17 @@
     "plugins": [
       "expo-router",
       "expo-font",
-      "expo-audio",
+      ["expo-audio", {
+        "microphonePermission": false,
+        "recordAudioAndroid": false,
+        "enableBackgroundPlayback": false}],
       "expo-image",
       "expo-splash-screen",
       "expo-web-browser",
       "expo-sqlite",
       "expo-status-bar",
       "expo-asset",
-      "expo-notifications",
-      ["expo-camera", { "cameraPermission": "Engest uses the camera to put your face on your character." }],
-      ["expo-image-picker", { "photosPermission": "Engest uses a photo to put your face on your character." }]
+      "expo-notifications"
     ],
     "experiments": {
       "typedRoutes": true,
