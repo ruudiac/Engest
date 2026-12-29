@@ -59,6 +59,16 @@ export default function TabLayout() {
           ),
         }}
       />
+
+      <Tabs.Screen
+        name="eesti"
+        options={{
+          title: 'Eesti',
+          tabBarIcon: ({ color, focused }) => (
+            <Slot focused={focused}><Ionicons name="earth" size={22} color={color} /></Slot>
+          ),
+        }}
+      />
       <Tabs.Screen
         name="profile"
         options={{
@@ -66,13 +76,6 @@ export default function TabLayout() {
           tabBarIcon: ({ color, focused }) => (
             <Slot focused={focused}><AntDesign name="smile" size={22} color={color} /></Slot>
           ),
-        }}
-      />
-            <Tabs.Screen
-        name="eesti"
-        options={{
-          title: 'Eesti',
-          tabBarIcon: ({ color, size }) => <Ionicons name="earth" size={size} color={color} />,
         }}
       />
     </Tabs>

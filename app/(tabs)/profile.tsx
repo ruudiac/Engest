@@ -79,6 +79,23 @@ const logOut = () => {
 ]);
 };
 
+const deleteAccount = () => {
+  niceAlert('Delete account?', 'Your progress, items and account will be gone for good.', [
+    {text: 'Cancel', style: 'cancel'},
+    {text: 'Delete', style: 'destructive',
+    onPress: async () => {
+      const { error } = await supabase.rpc('delete_account');
+      if (error) {
+        niceAlert('Could not delete the account', error.message);
+        return;
+      }
+      await supabase.auth.signOut({ scope: 'local' });
+      router.replace('/login_signup' as any);
+    },
+    },
+  ]);
+};
+
 const Stat = ({icon, value, label}: any) =>(
   <View className="flex-1 bg-[#FBF5FF] border-2 border-[#EBD5F7] rounded-3xl py-4 items-center gap-1">
       <Ionicons name={icon} size={20} color="#7F39A6" />
@@ -112,12 +129,15 @@ return (
 
     <Pressable
         onPress={logOut}
-        className="h-14 mt-auto mb-6 rounded-2xl flex-row items-center justify-center gap-2 bg-[#FBE3EC] border-2 border-[#D9568A]"
+        className="h-14 mt-auto mb-3 rounded-2xl flex-row items-center justify-center gap-2 bg-[#FBE3EC] border-2 border-[#D9568A]"
       >
         <Ionicons name="log-out-outline" size={20} color="#8A2350" />
         <Text className="text-lg font-semibold font-inter text-[#8A2350]">Log out</Text>
 
       </Pressable>
+      <Pressable onPress={deleteAccount} className="items-center mb-4">
+  <Text className="font-inter text-sm text-[#8A2350] underline">Delete account</Text>
+</Pressable>
       <Modal visible={cardOpen} transparent animationType="fade" onRequestClose={() => setCardOpen(false)}>
   <Pressable onPress={() => setCardOpen(false)} className="flex-1 bg-black/60 justify-center px-4">
     <IdCard name={username} level={level} xp={xp} lessons={lessonsDone} since="2026" equipped={equipped} body={body} />
