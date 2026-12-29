@@ -48,8 +48,8 @@ export default function AuthScreen() {
   }
 
   const forgotPassword = () => {
-    console.log("Forgot password pressed");
-  }
+    router.push({ pathname: '/reset_password', params: { email } } as any);
+  };
 
   const handleSubmit = async () => {
     if (!email || !password) {
