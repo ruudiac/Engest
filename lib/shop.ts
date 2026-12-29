@@ -33,7 +33,6 @@ export async function loadShop() {
     }
   }
 
-  console.log("SHOP", shopItems);
 return { items: shopItems, coins: profile?.coins ?? 0, body: profile?.body ?? 'body' };
 }
 
