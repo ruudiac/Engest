@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import NewsList from '../../components/newsList';
 import FactsList from '../../components/factsList';
 import { useState } from 'react';
+import PlacesMap from '../../components/placesMap';
 
 // The five sections of the Eesti tab, in display order
 const SECTIONS = [
@@ -42,7 +43,7 @@ export default function Eesti() {
               </View>
               <Ionicons name={open[s.key] ? 'chevron-up' : 'chevron-down'} size={20} color="#7F39A6" />
             </Pressable>
-
+            {open[s.key] && s.key === 'places' && <PlacesMap />}
             {open[s.key] && (s.key === 'news' ? <NewsList /> : <FactsList section={s.key} />)}
           </View>
         ))}

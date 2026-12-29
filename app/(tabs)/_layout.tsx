@@ -5,7 +5,7 @@ import Entypo from '@expo/vector-icons/Entypo';
 import AntDesign from '@expo/vector-icons/AntDesign';
 import Ionicons from '@expo/vector-icons/Ionicons';
 
-// The active tab's icon sits in a framed "slot", like a game inventory
+
 function Slot({ focused, children }: { focused: boolean; children: React.ReactNode }) {
   return (
     <View
