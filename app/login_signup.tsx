@@ -204,6 +204,8 @@ export default function AuthScreen() {
         Log In
       </Text> 
     </Pressable>
+        {Platform.OS !== 'ios' && (
+          <>
     <Text className=" font-pixel text-base text-center text-[#675F5F] mt-3 mb-3">Or</Text>
         <Pressable onPress={handleGoogle} className="rounded-full bg-[#E2BFF6] border border-[#543666] py-3 "
           style={inputStyle}>
@@ -214,6 +216,8 @@ export default function AuthScreen() {
           </Text> 
           </View>
         </Pressable>
+          </>
+        )}
  </View>
 
     ) : (
@@ -273,6 +277,8 @@ export default function AuthScreen() {
             Sign Up
           </Text> 
         </Pressable>
+        {Platform.OS !== 'ios' && (
+          <>
         <Text className=" font-pixel text-base text-center text-[#675F5F] mt-3 mb-3">Or</Text>
     
         <Pressable onPress={handleGoogle} className="rounded-full bg-[#E2BFF6] border border-[#543666] py-3 "
@@ -284,6 +290,8 @@ export default function AuthScreen() {
           </Text> 
           </View>
         </Pressable>
+          </>
+        )}
         </View>
 
     )}
