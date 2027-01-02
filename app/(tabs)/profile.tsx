@@ -107,7 +107,7 @@ const Stat = ({icon, value, label}: any) =>(
 return (
   <SafeAreaView edges={['top']} className="flex-1 bg-[#EAD4F6] px-6">
     <Text className="font-pixel text-5xl text-center mt-4">
-      Profile
+      {'Prof\u200Cile'}
     </Text>
 
     

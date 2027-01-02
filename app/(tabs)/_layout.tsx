@@ -44,7 +44,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="leaderboard"
         options={{
-          tabBarLabel: 'Leaderboard',
+          tabBarLabel: 'Ranks',
           tabBarIcon: ({ color, focused }) => (
             <Slot focused={focused}><MaterialIcons name="leaderboard" size={22} color={color} /></Slot>
           ),
@@ -72,7 +72,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          tabBarLabel: 'Profile',
+          tabBarLabel: 'Prof\u200Cile',
           tabBarIcon: ({ color, focused }) => (
             <Slot focused={focused}><AntDesign name="smile" size={22} color={color} /></Slot>
           ),
